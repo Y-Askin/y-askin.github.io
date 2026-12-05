@@ -65,7 +65,7 @@ article p{font-size:1.1rem;line-height:1.8}
 @keyframes hslide{to{transform:translateX(-50%)}}
 @media (max-width:700px){.vcol:nth-child(3){display:none}.stack{gap:1.5rem}.vtrack a{font-size:1.15rem}}
 @media (prefers-reduced-motion:reduce){.vtrack,.htrack{animation:none}.vcol{overflow-y:auto}.hlane{overflow-x:auto}}
-.title{text-align:center;font-size:clamp(2.2rem,6vw,3.4rem);font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:2.5rem 1.25rem 2.2rem}
+.title{text-align:center;font-size:clamp(2.2rem,6vw,3.4rem);font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:2.5rem 1.25rem 4.5rem}
 .artrow{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1rem 0;min-height:4rem}
 .artrow .htrack a{font:600 1.5rem var(--serif);color:var(--ink);margin-right:3.2rem}
 .artrow .htrack a:hover{color:var(--link)}
@@ -81,6 +81,16 @@ article p{font-size:1.1rem;line-height:1.8}
 footer.site{position:relative;z-index:1;max-width:38rem;margin:2rem auto 0;padding:1.5rem 1.25rem 2.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem;line-height:1.6}
 footer.site .duck{width:1.25em;height:1.25em;vertical-align:-.3em}
 body.home footer.site{display:none}
+/* reading mode: the whole screen is only the text */
+body.reading header.top{display:none}
+body.reading .wrap{max-width:46rem;padding:0 1.5rem}
+body.reading article h1{font-size:clamp(2.3rem,6vw,3.6rem);margin:5.5rem 0 2rem}
+body.reading .about h1{font-size:clamp(2.3rem,6vw,3.6rem);margin:5.5rem 0 2rem}
+body.reading article p,body.reading .about p{font-size:1.3rem;line-height:1.85}
+body.reading article h2{font-size:1.8rem}
+body.reading .links h2{font-size:.95rem;font-weight:400;margin:0 0 .4rem}
+body.reading footer.site{max-width:46rem;padding-left:1.5rem;padding-right:1.5rem}
+body.reading .back{position:fixed;top:calc(.9rem + env(safe-area-inset-top,0px));left:1rem;margin:0;padding:.55rem;z-index:5;background:var(--paper);border-radius:50%}
 /* search */
 dialog{width:min(34rem,calc(100% - 2rem));border:1px solid var(--line);border-radius:8px;padding:0;background:var(--panel);color:var(--ink);margin-top:12vh}
 dialog::backdrop{background:rgba(2,4,8,.7)}
@@ -193,6 +203,15 @@ function paras(text){
 }
 
 /* ---------- the field: notes drifting, linked notes joined by faint lines ---------- */
+function sprite(text,font,color,glow){
+  const d=Math.max(2,devicePixelRatio||1),m=document.createElement("canvas").getContext("2d");
+  m.font=font;const tw=Math.ceil(m.measureText(text).width),pad=16,h=Math.ceil(parseFloat(font.match(/(\d+)px/)[1])*1.6)+pad*2,w=tw+pad*2;
+  const c=document.createElement("canvas");c.width=w*d;c.height=h*d;
+  const x=c.getContext("2d");x.scale(d,d);x.font=font;x.textAlign="center";x.textBaseline="middle";x.fillStyle=color;
+  if(glow){x.shadowColor=color;x.shadowBlur=14}
+  x.fillText(text,w/2,h/2);
+  return{c,w,h,tw};
+}
 let stopField=()=>{};
 function field(inline){
   if(!inline)document.body.classList.add("home");
@@ -203,7 +222,8 @@ function field(inline){
   const css=getComputedStyle(document.documentElement);
   const INK=css.getPropertyValue("--ink").trim(),ACC=css.getPropertyValue("--link").trim();
   const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  let W,H,fs,raf,hover=null;
+  let W,H,fs,raf,hover=null,last=0;
+  document.fonts&&document.fonts.load("italic 16px Literata").then(()=>nodes.forEach(o=>o.sp=null)).catch(()=>{});
   const FN=inline?NOTES.filter(n=>!n.article):NOTES;
   const nodes=FN.map(n=>({n,x:0,y:0,w:100,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}));
   const nb=id=>new Set([id,...out[id].filter(i=>byId[i]),...back[id]]);
@@ -216,13 +236,14 @@ function field(inline){
   }
   size();
   nodes.forEach(o=>{o.x=60+Math.random()*(W-120);o.y=(inline?30:90)+Math.random()*(H-(inline?60:160))});
-  function step(){
+  function step(ts){
+    ts=ts||performance.now();const dt=Math.min(3,(ts-(last||ts-16.67))/16.67);last=ts;
     ctx.clearRect(0,0,W,H);
     ctx.font=`italic ${fs}px Literata,Georgia,serif`;ctx.textAlign="center";ctx.textBaseline="middle";
     const hn=hover?nb(hover.n.id):null;
     // dust
     ctx.fillStyle=INK;ctx.globalAlpha=.16;
-    dots.forEach(d=>{if(!still){d.x=(d.x+d.vx/W+1)%1;d.y=(d.y+d.vy/H+1)%1}ctx.beginPath();ctx.arc(d.x*W,d.y*H,d.r,0,6.3);ctx.fill()});
+    dots.forEach(d=>{if(!still){d.x=(d.x+d.vx*dt/W+1)%1;d.y=(d.y+d.vy*dt/H+1)%1}ctx.beginPath();ctx.arc(d.x*W,d.y*H,d.r,0,6.3);ctx.fill()});
     // links
     ctx.strokeStyle=ACC;ctx.lineWidth=1;
     edges.forEach(([a,b])=>{
@@ -232,9 +253,10 @@ function field(inline){
     });
     // thoughts
     nodes.forEach(o=>{
-      o.w=ctx.measureText(o.n.title).width;
+      if(!o.sp||o.sf!==fs){const f=`italic ${fs}px Literata,Georgia,serif`;o.sp=sprite(o.n.title,f,INK);o.hs=sprite(o.n.title,f,ACC,1);o.sf=fs}
+      o.w=o.sp.tw;
       if(!still){
-        o.x+=o.vx;o.y+=o.vy;
+        o.x+=o.vx*dt;o.y+=o.vy*dt;
         const mx=o.w/2+16;
         if(o.x<mx){o.x=mx;o.vx=Math.abs(o.vx)}if(o.x>W-mx){o.x=W-mx;o.vx=-Math.abs(o.vx)}
         {const t=inline?30:80;if(o.y<t){o.y=t;o.vy=Math.abs(o.vy)}if(o.y>H-30){o.y=H-30;o.vy=-Math.abs(o.vy)}}
@@ -242,15 +264,12 @@ function field(inline){
     });
     if(!still)for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
       const a=nodes[i],b=nodes[j],ox=(a.w+b.w)/2+24-Math.abs(a.x-b.x),oy=fs*2-Math.abs(a.y-b.y);
-      if(ox>0&&oy>0){const s=.03;if(ox<oy*4){const k=a.x<b.x?-1:1;a.x+=k*s*ox;b.x-=k*s*ox}else{const k=a.y<b.y?-1:1;a.y+=k*s*oy;b.y-=k*s*oy}}
+      if(ox>0&&oy>0){const s=.012*dt;if(ox<oy*4){const k=a.x<b.x?-1:1;a.x+=k*s*ox;b.x-=k*s*ox}else{const k=a.y<b.y?-1:1;a.y+=k*s*oy;b.y-=k*s*oy}}
     }
     nodes.forEach(o=>{
-      const on=!hn||hn.has(o.n.id),me=hover===o;
+      const on=!hn||hn.has(o.n.id),me=hover===o,s=me?o.hs:o.sp;
       ctx.globalAlpha=on?(me?1:.8):.2;
-      ctx.fillStyle=me?ACC:INK;
-      ctx.shadowColor=ACC;ctx.shadowBlur=me?14:0;
-      ctx.fillText(o.n.title,o.x,o.y);
-      ctx.shadowBlur=0;
+      ctx.drawImage(s.c,o.x-s.w/2,o.y-s.h/2,s.w,s.h);
     });
     ctx.globalAlpha=1;
     raf=requestAnimationFrame(step);
@@ -295,7 +314,8 @@ function orbit(id){
   const css=getComputedStyle(document.documentElement);
   const INK=css.getPropertyValue("--ink").trim(),ACC=css.getPropertyValue("--link").trim();
   const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  const COL=640;let W=0,H=0,raf,hover=null;
+  const COL=640;let W=0,H=0,raf,hover=null,last=0;
+  document.fonts&&document.fonts.load("italic 16px Literata").then(()=>nodes.forEach(o=>o.sp=null)).catch(()=>{});
   const near=[...new Set([...out[id].filter(i=>byId[i]),...back[id]])].map(i=>byId[i]);
   const far=NOTES.filter(n=>n.id!==id&&!near.includes(n)).sort(()=>Math.random()-.5).slice(0,4);
   const nodes=[...near.map(n=>({n,link:true})),...far.map(n=>({n,link:false}))]
@@ -303,15 +323,17 @@ function orbit(id){
   function size(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
   size();
   const zone=o=>{const z=(W-COL)/2,lo=o.side<0?0:W-z;return[lo+o.w/2+14,lo+z-o.w/2-14]};
-  function step(){
+  function step(ts){
+    ts=ts||performance.now();const dt=Math.min(3,(ts-(last||ts-16.67))/16.67);last=ts;
     ctx.clearRect(0,0,W,H);
     if(W>=1100){
       ctx.font="italic 16px Literata,Georgia,serif";ctx.textAlign="center";ctx.textBaseline="middle";
       nodes.forEach(o=>{
-        o.w=ctx.measureText(o.n.title).width;
+        if(!o.sp){const f="italic 16px Literata,Georgia,serif";o.sp=sprite(o.n.title,f,INK);o.hs=sprite(o.n.title,f,ACC,1)}
+        o.w=o.sp.tw;
         const[lo,hi]=zone(o);
         if(!o.init){o.init=1;o.x=hi>lo?lo+Math.random()*(hi-lo):(lo+hi)/2;o.y=110+Math.random()*Math.max(60,H-190)}
-        if(!still){o.x+=o.vx;o.y+=o.vy}
+        if(!still){o.x+=o.vx*dt;o.y+=o.vy*dt}
         if(hi<=lo)o.x=(lo+hi)/2;
         else{if(o.x<lo){o.x=lo;o.vx=Math.abs(o.vx)}if(o.x>hi){o.x=hi;o.vx=-Math.abs(o.vx)}}
         if(o.y<100){o.y=100;o.vy=Math.abs(o.vy)}if(o.y>H-50){o.y=H-50;o.vy=-Math.abs(o.vy)}
@@ -327,10 +349,9 @@ function orbit(id){
         ctx.beginPath();ctx.moveTo(sx,o.y);ctx.lineTo(ex,o.y);ctx.stroke();
       });
       nodes.forEach(o=>{
-        const me=hover===o;
+        const me=hover===o,s=me?o.hs:o.sp;
         ctx.globalAlpha=me?1:(o.link?(hover?.3:.6):.18);
-        ctx.fillStyle=me?ACC:INK;ctx.shadowColor=ACC;ctx.shadowBlur=me?14:0;
-        ctx.fillText(o.n.title,o.x,o.y);ctx.shadowBlur=0;
+        ctx.drawImage(s.c,o.x-s.w/2,o.y-s.h/2,s.w,s.h);
       });
       ctx.globalAlpha=1;
     }
@@ -350,7 +371,7 @@ function note(id){
   const n=byId[id];
   if(!n){app.innerHTML=`<div class="wrap"><article><h1>Not written yet</h1><p>“${esc(id)}” is linked from another note but doesn’t exist.</p></article><a class="back" href="#home" aria-label="Back to home">${ARROW}</a></div>`;document.title="Foundations";return}
   const list=ids=>ids.length?"<ul>"+ids.map(i=>byId[i]?`<li><a href="#${i}">${esc(byId[i].title)}</a></li>`:`<li><a class="stub" href="#${i}">${esc(i)}</a> (stub)</li>`).join("")+"</ul>":`<ul><li class="none">None yet</li></ul>`;
-  app.innerHTML=`<canvas id="orbit" aria-hidden="true"></canvas><div class="wrap"><article><h1>${esc(n.title)}</h1>${paras(n.body)}
+  app.innerHTML=`<div class="wrap"><article><h1>${esc(n.title)}</h1>${paras(n.body)}
     <div class="links"><section><h2>Links to</h2>${list(out[id])}</section><section><h2>Linked from</h2>${list(back[id])}</section></div></article>
     <a class="back" href="#home" aria-label="Back to home">${ARROW}</a></div>`;
   orbit(id);
@@ -363,6 +384,7 @@ function about(){
 function route(){
   stopField();document.body.classList.remove("home");
   const id=location.hash.slice(1);
+  document.body.classList.toggle("reading",!!id&&id!=="home"&&id!=="field");
   if(!id||id==="home"){document.title="Foundations";home()}
   else if(id==="field"){document.title="Map | Foundations";field()}
   else if(id==="about")about();
@@ -389,6 +411,7 @@ function paint(){
 }
 function openS(){dlg.showModal();q.value="";search();q.focus()}
 $("#open").onclick=openS;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!dlg.open&&document.body.classList.contains("reading"))location.hash="home"});
 addEventListener("keydown",e=>{if(e.altKey&&e.code==="KeyX"){e.preventDefault();dlg.open?dlg.close():openS()}});
 q.addEventListener("input",search);
 q.addEventListener("keydown",e=>{
