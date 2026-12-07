@@ -81,6 +81,22 @@ article p{font-size:1.1rem;line-height:1.8}
 footer.site{position:relative;z-index:1;max-width:38rem;margin:2rem auto 0;padding:1.5rem 1.25rem 2.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem;line-height:1.6}
 footer.site .duck{width:1.25em;height:1.25em;vertical-align:-.3em}
 body.home footer.site{display:none}
+/* article typography */
+blockquote{margin:2.2rem 0;padding:.2rem 0 .2rem 1.4rem;border-left:2px solid var(--link);color:#c3cad4;font-style:italic;line-height:1.75}
+blockquote cite{display:block;margin-top:.7rem;font-style:normal;font-size:.9rem;color:var(--muted)}
+article ul{margin:0 0 1.25rem;padding-left:1.2rem;color:#c3cad4;font-size:1rem;line-height:1.7}
+article ul li{margin:.6rem 0;overflow-wrap:anywhere}
+.links ul{padding-left:0}
+.meta{color:var(--muted);font-size:.95rem;margin:-.6rem 0 2.2rem}
+body.reading blockquote{font-size:1.25rem;line-height:1.8}
+body.reading article ul{font-size:1.05rem}
+.ptitle{font-size:clamp(2.2rem,6vw,3.2rem);line-height:1.15;font-weight:600;margin:3rem 0 1rem;letter-spacing:-.01em}
+.alist{list-style:none;margin:1.5rem 0 3rem;padding:0;border-top:1px solid var(--line)}
+.alist li{padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.alist a{font:600 1.5rem/1.3 var(--serif);color:var(--ink);text-decoration:none}
+.alist a:hover{color:var(--link)}
+.alist p{margin:.5rem 0 0;color:var(--muted);font-size:1rem;line-height:1.6}
+.alist small{display:block;margin-top:.5rem;color:var(--muted);font-size:.85rem}
 /* reading mode: the whole screen is only the text */
 body.reading header.top{display:none}
 body.reading .wrap{max-width:46rem;padding:0 1.5rem}
@@ -106,7 +122,7 @@ dialog li small{display:block;color:var(--muted)}
 <body>
 <header class="top">
   <a class="brand" href="#home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 6C13 3 8 4 7 8C4 9 3 13 5 15C3 18 5 22 8 22C9 26 14 27 16 24C18 27 23 26 24 22C27 22 29 18 27 15C29 13 28 9 25 8C24 4 19 3 16 6Z"/><path d="M16 6V24M9 11C11 11 12 13 11 15M23 11C21 11 20 13 21 15M8 18C10 18 12 19 12 21M24 18C22 18 20 19 20 21"/></svg><span>Askin Yalcin</span></a>
-  <div class="nav"><a href="#field">map</a><a href="#about">about</a><button id="open" type="button">search<kbd>Alt X</kbd></button></div>
+  <div class="nav"><a href="#articles">articles</a><a href="#field">map</a><button id="open" type="button">search<kbd>Alt X</kbd></button></div>
 </header>
 <main id="app"></main>
 <footer class="site">I don’t consider IP a legitimate property right, therefore anyone can use my work in any way they see fit. I don’t give a <svg class="duck" viewBox="0 0 32 32" role="img" aria-label="duck"><ellipse cx="14" cy="21" rx="11" ry="7" fill="#f6c915"/><circle cx="21" cy="10" r="6" fill="#f6c915"/><path d="M26 9h5.5l-1.3 3.6H26z" fill="#f28c1e"/><ellipse cx="12" cy="21.5" rx="5" ry="3" fill="#e0ac0b"/><circle cx="22.6" cy="8.6" r="1" fill="#1c2430"/></svg>.</footer>
@@ -168,99 +184,91 @@ Write your first section here. Link to other notes like this: [[identity]], [[sc
 ## Second section heading
 
 Write your second section here.`},
- {id:"article-two",title:"The cost of green: Man, Economy and the Environmental Creed",article:true,tags:["economics"],body:`
+ {id:"article-two",title:"The cost of green: Man, Economy and the Environmental Creed",article:true,tags:["economics"],body:`Environmentalism is a philosophy and social movement that aims to preserve nature, and protect the environment from the harmful effects of human activities.
 
-Environmentalism is a philosophy and social movement that aims to preserve nature, and protect the environment from the harmful effects of human activities.
 A good question to ask is “Should humans sacrifice for the preservation of nature?”
-According to environmentalism, yes: anything that’s done in self-sacrifice for nature is good and that sacrifice for preserving nature is the moral duty of man. Environmentalism fails to answer what values are. It only answers who should be at the receiving end of values. Values to them are when values are provided to others, in this case: animals, trees, bugs and you name it. It uses the word it is supposed to define. This altruistic philosophy preaches that a bug in a tree has a superior moral claim over a man’s own life and happiness. So man ought not to use that tree to make his life better and satisfy his own needs. This makes human life impossible, because survival depends on production, and production means transforming nature. To put nature's preservation above human needs is to give up production, and therefore to give up life itself.  
 
-The Objectivist philosophy of Ayn Rand gives a more satisfying answer to what values are, because it avoids the problems of the two main alternatives. The intrinsic view says that things are good in themselves, regardless of anyone.The subjective view holds that something is good only because someone feels or wants it. Values are objective and they rely on the facts of reality and the nature of man. 
-                                             								"Value is that which one acts to gain and/or keep. The concept "value" is not a primary; it presupposes an answer to the question: of value to whom and for what? It presupposes an entity capable of acting to achieve a goal in the face of an alternative. Where no alternative exists, no goals and no values are possible.“  					(Rand, "The Objectivist Ethics," The Virtue of Selfishness) 
+According to environmentalism, yes: anything that’s done in self-sacrifice for nature is good and that sacrifice for preserving nature is the moral duty of man. Environmentalism fails to answer what values are. It only answers who should be at the receiving end of values. Values to them are when values are provided to others, in this case: animals, trees, bugs and you name it. It uses the word it is supposed to define. This altruistic philosophy preaches that a bug in a tree has a superior moral claim over a man’s own life and happiness. So man ought not to use that tree to make his life better and satisfy his own needs. This makes human life impossible, because survival depends on production, and production means transforming nature. To put nature's preservation above human needs is to give up production, and therefore to give up life itself.
 
-To understand why "value" is not a primary, think about the example "Water is valuable." On its own this means nothing: who is the beneficiary, and what is the goal? "Water is valuable to a person, for staying alive" does mean something. Objectivists therefore reject the idea of intrinsic value. Likewise, a rock does not face the alternative of existing or not existing, so no goals and no values are possible. Only living things face this alternative, this is why life is the standard of value. 
+The Objectivist philosophy of Ayn Rand gives a more satisfying answer to what values are, because it avoids the problems of the two main alternatives. The intrinsic view says that things are good in themselves, regardless of anyone.The subjective view holds that something is good only because someone feels or wants it. Values are objective and they rely on the facts of reality and the nature of man.
 
+> “Value is that which one acts to gain and/or keep. The concept “value” is not a primary; it presupposes an answer to the question: of value to whom and for what? It presupposes an entity capable of acting to achieve a goal in the face of an alternative. Where no alternative exists, no goals and no values are possible.”
+> — Rand, “The Objectivist Ethics,” The Virtue of Selfishness
 
-									
-"Rationality is man's basic virtue, the source of all his other virtues. … The virtue of Rationality means the recognition and acceptance of reason as one's only source of knowledge, one's only judge of values and one's only guide to action."
-(Rand, "The Objectivist Ethics," The Virtue of Selfishness)
-This follows from the fact that the means by which man gains and keeps the values he needs to survive is his mind. Production is the result of rational thought, so to ask man to stop producing is to ask him to give up the faculty he lives by. 
-To really examine what is at stake in asking man to stop producing, it helps to look at what production actually is. 
-Nature provides us with some goods that we can consume directly, and with resources that need additional effort to be turned into goods. Production implies that you take something from nature and transform it into something man-made and make it better for humans. Production is at the core of the economy. It expands the means available to people and with them the ends they can achieve. The more ends people can realize, the greater their prosperity will be. But production is more than a source of prosperity, it is how man survives. Humans can’t run very fast and aren’t as strong as bears. What we do possess are our minds, our ability to think and reason. What other means to flourish and prosper do humans have than to apply their reason to “destroy” nature and make something better out of it? 
+To understand why "value" is not a primary, think about the example "Water is valuable." On its own this means nothing: who is the beneficiary, and what is the goal? "Water is valuable to a person, for staying alive" does mean something. Objectivists therefore reject the idea of intrinsic value. Likewise, a rock does not face the alternative of existing or not existing, so no goals and no values are possible. Only living things face this alternative, this is why life is the standard of value.
+
+> “Rationality is man's basic virtue, the source of all his other virtues. … The virtue of Rationality means the recognition and acceptance of reason as one's only source of knowledge, one's only judge of values and one's only guide to action.”
+> — Rand, “The Objectivist Ethics,” The Virtue of Selfishness
+
+This follows from the fact that the means by which man gains and keeps the values he needs to survive is his mind. Production is the result of rational thought, so to ask man to stop producing is to ask him to give up the faculty he lives by.
+
+To really examine what is at stake in asking man to stop producing, it helps to look at what production actually is.
+
+Nature provides us with some goods that we can consume directly, and with resources that need additional effort to be turned into goods. Production implies that you take something from nature and transform it into something man-made and make it better for humans. Production is at the core of the economy. It expands the means available to people and with them the ends they can achieve. The more ends people can realize, the greater their prosperity will be. But production is more than a source of prosperity, it is how man survives. Humans can’t run very fast and aren’t as strong as bears. What we do possess are our minds, our ability to think and reason. What other means to flourish and prosper do humans have than to apply their reason to “destroy” nature and make something better out of it?
 
 Rationality also requires independence. Neither another person nor a collective can think for you. And since flourishing depends on using your own judgment to live your own life, no one can flourish for you either. It’s like asking if someone else can sing with your own voice.
-Man should therefore think for himself and discover the facts of reality by using his reason and not blindly following populist politicians to use them as his guiding principle. If he blindly follows them, he becomes a second-hander, not a thinker. 
+
+Man should therefore think for himself and discover the facts of reality by using his reason and not blindly following populist politicians to use them as his guiding principle. If he blindly follows them, he becomes a second-hander, not a thinker.
+
 By not thinking for yourself you lose the ability to translate abstract ideas into its real meaning and implications. The idea of preserving nature or degrowth might sound great, but what will the consequences be? How will that affect man’s success, his happiness in life, and our technology to overcome the challenges that nature poses to us?
 
-
-
-
-
 The reason why environmentalism is an anti-human philosophy is because it only focuses on the requirements of preserving nature. What it doesn’t focus on, as established, are the requirements of human survival. By this view humans shouldn’t produce, we should live like a lower animal, adapting to nature and just consume whatever nature is providing us with. We shouldn’t improve our lives, innovate more or colonise Mars. The philosophy thinks that production is a bad thing, because it’s damaging the environment. They package the fact that there is pollution caused by a factory, and say that it is bad and therefore conclude that production is evil and that we should close those polluting factories. This ties up to the argument that there are ‘market failures’ that are causing externalities and that the market is not capable of solving these problems, like the hidden costs of polluting the environment. But capitalism already solved this problem and it’s as a very simple one: upholding private property rights. If a factory is polluting on someone else’s property, and the alleged victim can prove it. Then the factory should end its aggression and pay for the damages he caused. It’s that simple. The factory can try and find new ways of producing without polluting and he can invest in new technologies or both parties can arrange a price where it’s okay for the factory to pollute on the property. When you have a government monopoly that arbitrarily decides what the law is and what policies should be enforced, you will have big companies that can just lobby their way out to aggress on other people’s property.
-Problems only arise when we have things that are collectively owned, public goods where there is no exclusion of other people. A land that is collectively owned is more at risk, than it was privately owned. Collective ownership is not compatible with capitalism and is a contradiction in terms, I will explain this in more detail later in this article. 
-Capitalism also answers the claim that we are going to run out of natural resources. Given that natural resources are scarce. But as long as the land is privately owned, meaning you can exclude other people from using it. The free market will attach a price to it. If the prices are high meaning there is a lot of demand that exceeds the supply. That will create an opportunity for other entrepreneurs to find a substitute for that natural resource with something else. The price system guides us how much, when and towards which direction we can innovate with the best use of the resources we already have. So there won’t be a scenario where we all of the sudden depleted all our resources	
-Another alleged market failure that they point out is that the free market can’t heavily invest in green energy, because of high cost and/or low demand for green energy. So we need the government to intervene in the economy and give direction to it by playing a bigger role. We see this in the forms of subsidizing companies, taxing polluting factories, regulations, etc. The further we move away from government interference in the economy, the more we can enjoy the benefits of the free market. Think about the two polar opposites: centrally planned economies and free market economies. 
-The problem with centrally planned economies is that they can’t allocate resources as efficiently as the free market, they don’t know how. They don’t have any information, because they can’t measure the values that people have. Markets solve this problem by using money and price signals. This solution of the free market allows us to compare and economize in terms of valued goods. I highly recommend reading about the Economic Calculation Problem by Ludwig Von Mises, where he debunks centrally planned economies. 
-In the free market, demand meets supply at equilibrium. When you subsidize a market for example. You will have an oversupply in that market. So more resources are being allocated by an artificial demand. These resources are not where they are supposed to be. 
-But there is an unseen effect of this policy. What could have been produced, if there was no government intervention? What other new technology would have been introduced, if entrepreneurs didn’t overproduce in that market? We don’t know. 					Consider a thought experiment to grasp the concept better. 
-In theory, we could already develop a vaccine that is guaranteed to cure all types of cancer if we invested 100% of Sweden's GDP into research. The problem is that soon, most people in Sweden would die because nobody would be producing or delivering food. Clearly, 100% would be too much. But what about 50%, 40%, or perhaps only 10%? Who gets to decide where that balance lies? 
-Any government intervention disrupts the natural process of the free market. The market is a continuous process of entrepreneurial discovery under continuous uncertainty. You might think it takes a lot of time to develop a vaccine or to go fully green. However, artificially accelerating these processes comes with trade-offs. Such interventions distort price signals and can lead entrepreneurs to make misguided investment decisions. 
 
-An environmentalist might agree with me here, but would still think that despite creating an oversupply by subsidizing certain markets, we should still invest in sustainable technologies and use only green energy to preserve nature. This will create a restricted technology, which is the product of a restricted mind. A restricted mind that asks for permission to innovate can’t innovate. Another problem tied to restricted technology is that we don’t know what other technologies could have been born from a free mind and unrestricted technologies. This is again the unseen effect that we discussed caused by government policies.   
+Problems only arise when we have things that are collectively owned, public goods where there is no exclusion of other people. A land that is collectively owned is more at risk, than it was privately owned. Collective ownership is not compatible with capitalism and is a contradiction in terms, I will explain this in more detail later in this article.
 
+Capitalism also answers the claim that we are going to run out of natural resources. Given that natural resources are scarce. But as long as the land is privately owned, meaning you can exclude other people from using it. The free market will attach a price to it. If the prices are high meaning there is a lot of demand that exceeds the supply. That will create an opportunity for other entrepreneurs to find a substitute for that natural resource with something else. The price system guides us how much, when and towards which direction we can innovate with the best use of the resources we already have. So there won’t be a scenario where we all of the sudden depleted all our resources
 
+Another alleged market failure that they point out is that the free market can’t heavily invest in green energy, because of high cost and/or low demand for green energy. So we need the government to intervene in the economy and give direction to it by playing a bigger role. We see this in the forms of subsidizing companies, taxing polluting factories, regulations, etc. The further we move away from government interference in the economy, the more we can enjoy the benefits of the free market. Think about the two polar opposites: centrally planned economies and free market economies.
+
+The problem with centrally planned economies is that they can’t allocate resources as efficiently as the free market, they don’t know how. They don’t have any information, because they can’t measure the values that people have. Markets solve this problem by using money and price signals. This solution of the free market allows us to compare and economize in terms of valued goods. I highly recommend reading about the Economic Calculation Problem by Ludwig Von Mises, where he debunks centrally planned economies.
+
+In the free market, demand meets supply at equilibrium. When you subsidize a market for example. You will have an oversupply in that market. So more resources are being allocated by an artificial demand. These resources are not where they are supposed to be.
+
+But there is an unseen effect of this policy. What could have been produced, if there was no government intervention? What other new technology would have been introduced, if entrepreneurs didn’t overproduce in that market? We don’t know.
+
+Consider a thought experiment to grasp the concept better.
+
+In theory, we could already develop a vaccine that is guaranteed to cure all types of cancer if we invested 100% of Sweden's GDP into research. The problem is that soon, most people in Sweden would die because nobody would be producing or delivering food. Clearly, 100% would be too much. But what about 50%, 40%, or perhaps only 10%? Who gets to decide where that balance lies?
+
+Any government intervention disrupts the natural process of the free market. The market is a continuous process of entrepreneurial discovery under continuous uncertainty. You might think it takes a lot of time to develop a vaccine or to go fully green. However, artificially accelerating these processes comes with trade-offs. Such interventions distort price signals and can lead entrepreneurs to make misguided investment decisions.
+
+An environmentalist might agree with me here, but would still think that despite creating an oversupply by subsidizing certain markets, we should still invest in sustainable technologies and use only green energy to preserve nature. This will create a restricted technology, which is the product of a restricted mind. A restricted mind that asks for permission to innovate can’t innovate. Another problem tied to restricted technology is that we don’t know what other technologies could have been born from a free mind and unrestricted technologies. This is again the unseen effect that we discussed caused by government policies.
 
 One of the strategies that environmentalists advocate for is what they call “degrowth”. They wouldn’t go to the extreme levels to say that we should live like lower animals, and that this argument is dishonest to make. But they will still say that we ought to sacrifice the wealth we create. But how much prosperity is too much prosperity? Who gets to decide when my needs are fulfilled and when I should stop producing? What arbitrary metric determines how much human flourishing is too much? Ultimately, what is the guiding principle?
 
 Imagine a land with 100 trees, I decide for myself that, in order for me to thrive, I have to cut down all 100 trees. Is that too much? What about 79? At what point can you say that, that’s one tree too many? Should the state enforce a policy that allows me to cut down only 60 trees? If so, why not 59 or 49? The underlying problem is that there is no objective metric establishing how many trees I should be allowed to cut down. If I cut down all 100 trees, am I depriving other people of those trees? And if so, on what grounds? What if I have a property right over that land? Does everyone have a right to it? Such an argument would imply collective property rights.
-The problem with collective ownership is that it’s a contradiction in terms and contradictions are false. Consider the following example. If persons A to Z, all own the same stick, but Person A wants to use it to make fire while person B wants to spearfish, you have two contradictory actions involving the same scarce good. This creates a conflict between those two actions. Who should be the rightful winner in that conflict? If it’s person A, that means that person B never truly owned the stick. If person B is the rightful winner, that means that person A never owned the stick. Either way if A or B doesn’t own the stick, it contradicts the presumption that everybody owned that stick. Now that we established that collective ownership is an impossibility. Am I still depriving people from the trees that I cut, even though they don’t have a right to control that land? 
-How can anyone in this scenario thrive if the productive people need to ask permission from non productive people? What’s the justification for that? Is it the impossibility and implied contradiction of collective ownership? And what collective? Is it all mankind or only for those who happen to live within arbitrarily drawn borders? Is nature everyone’s property and should it therefore be preserved by everyone, regardless of national borders? 
-If so, it would be impossible to even lift a stick off the ground or drink water from a river, because you will need permission from everyone to do anything at all. 
-We are often told that we should sacrifice economic growth for the sake of future generations. But in order to survive, man must produce. “Property rights originate from definite individuals acting at definite points in time. If man has to wait to ask for permission from people who do not exist yet, and perhaps never will then he could not act and therefore can’t produce to survive.” This will lead to the extinction of mankind. 
 
+The problem with collective ownership is that it’s a contradiction in terms and contradictions are false. Consider the following example. If persons A to Z, all own the same stick, but Person A wants to use it to make fire while person B wants to spearfish, you have two contradictory actions involving the same scarce good. This creates a conflict between those two actions. Who should be the rightful winner in that conflict? If it’s person A, that means that person B never truly owned the stick. If person B is the rightful winner, that means that person A never owned the stick. Either way if A or B doesn’t own the stick, it contradicts the presumption that everybody owned that stick. Now that we established that collective ownership is an impossibility. Am I still depriving people from the trees that I cut, even though they don’t have a right to control that land?
 
+How can anyone in this scenario thrive if the productive people need to ask permission from non productive people? What’s the justification for that? Is it the impossibility and implied contradiction of collective ownership? And what collective? Is it all mankind or only for those who happen to live within arbitrarily drawn borders? Is nature everyone’s property and should it therefore be preserved by everyone, regardless of national borders?
 
+If so, it would be impossible to even lift a stick off the ground or drink water from a river, because you will need permission from everyone to do anything at all.
 
+We are often told that we should sacrifice economic growth for the sake of future generations. But in order to survive, man must produce. “Property rights originate from definite individuals acting at definite points in time. If man has to wait to ask for permission from people who do not exist yet, and perhaps never will then he could not act and therefore can’t produce to survive.” This will lead to the extinction of mankind.
 
+Environmentalists love to point out that we are heading towards an unrecoverable disaster due to economic growth and a growing population. This disaster, however, is certainly not heading towards mankind.
 
+> “measured as the number of deaths per 100,000 people — by decade since the early 20th century. Over the last century, death rates have fallen by more than 90%.”
 
+> “The chances that a newborn survives childhood have increased from 50% to 96% globally.”
 
-Environmentalists love to point out that we are heading towards an unrecoverable disaster due to economic growth and a growing population. This disaster, however, is certainly not heading towards mankind. 
-“measured as the number of deaths per 100,000 people — by decade since the early 20th century. Over the last century, death rates have fallen by more than 90%.” 
-“The chances that a newborn survives childhood have increased from 50% to 96% globally.”
-“A recent study on the history of global poverty estimates that just two centuries ago, roughly three-quarters of the world "could not afford a tiny space to live, food that would not induce malnutrition, and some minimum heating capacity.”
+> “A recent study on the history of global poverty estimates that just two centuries ago, roughly three-quarters of the world "could not afford a tiny space to live, food that would not induce malnutrition, and some minimum heating capacity.”
+
 This view is causing a lot of anxiety and pessimism among the youth. I would like to challenge that perspective and offer a more optimistic view of the future.
+
 I believe we shouldn't compromise our morals out of fear, as that would be highly irrational. Instead, we should embrace the same principles that have made mankind so productive and successful, allowing us to conquer nature. The very same principles that environmentalists would advocate against.
+
 I hope that, through this article, I have managed to explain some of these principles and that it will spark further debate and critical thinking about these kinds of philosophies.
 
+## Footnotes
 
-
-
-
-Footnotes : 
-Per L. Bylund : How to think about the economy a primer
-Ayn Rand’s Objectivist Ethics: A Rational Approach to Living the Good Life 
-Environmentalism and the Hatred of Humanity - YouTube 
-
-Hans-Hermann Hoppe (1988), “The Ethical Justification of Capitalism and Why Socialism Is Morally Indefensible,” pp. 169-171, in idem. A Theory of Socialism and Capitalism
-
-
-Hannah Ritchie, Pablo Rosado, and Max Roser (2022) - “Natural Disasters” Published online at OurWorldinData.org. Retrieved from: 'https://ourworldindata.org/natural-disasters' [Online Resource]
-
-Max Roser (2023) - “Mortality in the past: every second child died” Published online at OurWorldinData.org. Retrieved from: 'https://archive.ourworldindata.org/20261201-160543/child-mortality-in-the-past.html' [Online Resource] (archived on December 1, 2026).
-Max Roser (2021) - “What is economic growth? And why is it so important?” Published online at OurWorldinData.org. Retrieved from: 'https://archive.ourworldindata.org/20261123-231153/what-is-economic-growth.html' [Online Resource] (archived on November 23, 2026).
-
-
-
-
-
-
-
-
-
-
-
-
-`},
+- Per L. Bylund : How to think about the economy a primer
+- Ayn Rand’s Objectivist Ethics: A Rational Approach to Living the Good Life
+- Environmentalism and the Hatred of Humanity - YouTube
+- Hans-Hermann Hoppe (1988), “The Ethical Justification of Capitalism and Why Socialism Is Morally Indefensible,” pp. 169-171, in idem. A Theory of Socialism and Capitalism
+- Hannah Ritchie, Pablo Rosado, and Max Roser (2022) - “Natural Disasters” Published online at OurWorldinData.org. Retrieved from: 'https://ourworldindata.org/natural-disasters' [Online Resource]
+- Max Roser (2023) - “Mortality in the past: every second child died” Published online at OurWorldinData.org. Retrieved from: 'https://archive.ourworldindata.org/20261201-160543/child-mortality-in-the-past.html' [Online Resource] (archived on December 1, 2026).
+- Max Roser (2021) - “What is economic growth? And why is it so important?” Published online at OurWorldinData.org. Retrieved from: 'https://archive.ourworldindata.org/20261123-231153/what-is-economic-growth.html' [Online Resource] (archived on November 23, 2026).`},
  {id:"article-three",title:"A third article title",article:true,tags:["politics"],body:`Write your article here. Link to other notes like [[the-state]].`},
  {id:"article-four",title:"A fourth article title",article:true,tags:["philosophy"],body:`Write your article here. Link to other notes like [[epistemology]].`}
 ];
@@ -268,9 +276,7 @@ const BTC="bc1qyx3h2mq3ymxup4dxsr9zs6zkg8zqqdrzygp7w3"; // your Bitcoin address
 const GOAL=`Write your goal here: what you want to achieve with this site.
 
 A second paragraph if you need one.`;
-const ABOUT = `Write your mission here: why you are building this, what it covers, and how to use it.
 
-Each note makes one claim and links to the notes it rests on. Start anywhere and follow the links back to the foundations.`;
 /* --------------------------------------------------------------- */
 
 const byId=Object.fromEntries(NOTES.map(n=>[n.id,n]));
@@ -287,11 +293,20 @@ const ARROW=`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke=
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const plain=n=>n.body.replace(LINK,(a,id,l)=>l||(byId[id]?byId[id].title:id)).replace(/\n+/g," ");
 const snippet=n=>{const t=plain(n);return t.length>80?t.slice(0,77)+"…":t};
-function paras(text){
-  return text.split(/\n\s*\n/).map(p=>/^## /.test(p)?`<h2>${esc(p.slice(3))}</h2>`:"<p>"+esc(p).replace(LINK,(a,id,l)=>{
+const mins=n=>Math.max(1,Math.round(plain(n).split(/\s+/).length/220));
+function rich(s){
+  return esc(s).replace(LINK,(a,id,l)=>{
     const t=byId[id];
     return t?`<a href="#${id}">${esc(l||t.title)}</a>`:`<a class="stub" href="#${id}" title="Note not written yet">${esc(l||id)}</a>`;
-  })+"</p>").join("");
+  }).replace(/https?:\/\/[^\s<'")]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+}
+function paras(text){
+  return text.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>{
+    if(/^## /.test(p))return `<h2>${esc(p.slice(3))}</h2>`;
+    if(/^> /.test(p)){const ls=p.split("\n").map(l=>l.replace(/^> ?/,"").trim());const c=/^— /.test(ls[ls.length-1])?ls.pop():"";return `<blockquote>${rich(ls.join(" "))}${c?`<cite>${rich(c)}</cite>`:""}</blockquote>`}
+    if(/^- /.test(p))return "<ul>"+p.split("\n").map(l=>`<li>${rich(l.replace(/^- /,""))}</li>`).join("")+"</ul>";
+    return "<p>"+rich(p.replace(/\s*\n\s*/g," "))+"</p>";
+  }).join("");
 }
 
 /* ---------- the field: notes drifting, linked notes joined by faint lines ---------- */
@@ -463,23 +478,24 @@ function note(id){
   const n=byId[id];
   if(!n){app.innerHTML=`<div class="wrap"><article><h1>Not written yet</h1><p>“${esc(id)}” is linked from another note but doesn’t exist.</p></article><a class="back" href="#home" aria-label="Back to home">${ARROW}</a></div>`;document.title="Foundations";return}
   const list=ids=>ids.length?"<ul>"+ids.map(i=>byId[i]?`<li><a href="#${i}">${esc(byId[i].title)}</a></li>`:`<li><a class="stub" href="#${i}">${esc(i)}</a> (stub)</li>`).join("")+"</ul>":`<ul><li class="none">None yet</li></ul>`;
-  app.innerHTML=`<div class="wrap"><article><h1>${esc(n.title)}</h1>${paras(n.body)}
+  app.innerHTML=`<div class="wrap"><article><h1>${esc(n.title)}</h1>${n.article?`<div class="meta">${mins(n)} min read</div>`:""}${paras(n.body)}
     <div class="links"><section><h2>Links to</h2>${list(out[id])}</section><section><h2>Linked from</h2>${list(back[id])}</section></div></article>
     <a class="back" href="#home" aria-label="Back to home">${ARROW}</a></div>`;
   orbit(id);
   document.title=n.title+" | Foundations";
 }
-function about(){
-  app.innerHTML=`<div class="wrap about"><h1>About</h1>${paras(ABOUT)}<a class="back" href="#home" aria-label="Back to home">${ARROW}</a></div>`;
-  document.title="About | Foundations";
+function articlesPage(){
+  const ex=n=>{const t=plain(n).replace(/## /g,"").trim();return t.length>160?t.slice(0,157).trim()+"…":t};
+  app.innerHTML=`<div class="wrap"><h1 class="ptitle">Articles</h1><ul class="alist">${NOTES.filter(n=>n.article).map(n=>`<li><a href="#${n.id}">${esc(n.title)}</a><p>${esc(ex(n))}</p><small>${mins(n)} min read</small></li>`).join("")}</ul></div>`;
+  document.title="Articles | Foundations";
 }
 function route(){
   stopField();document.body.classList.remove("home");
   const id=location.hash.slice(1);
-  document.body.classList.toggle("reading",!!id&&id!=="home"&&id!=="field");
+  document.body.classList.toggle("reading",!!id&&id!=="home"&&id!=="field"&&id!=="articles");
   if(!id||id==="home"){document.title="Foundations";home()}
   else if(id==="field"){document.title="Map | Foundations";field()}
-  else if(id==="about")about();
+  else if(id==="articles")articlesPage();
   else note(id);
   window.scrollTo(0,0);
 }
