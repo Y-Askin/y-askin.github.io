@@ -8,7 +8,7 @@
 <style>
 :root{
   --paper:#0a0d12; --panel:#141a22; --ink:#d7dde5; --muted:#7d8896;
-  --line:#222b36; --link:#6fc7bd; --stub:#d9a35f; --mark:#16302f;
+  --line:#222b36; --link:#6fc7bd; --stub:#d9a35f; --mark:#16302f; --idea:#c4a8ff; --ideabg:#251d3d;
   --serif:"Literata",Georgia,"Times New Roman",serif;
   color-scheme:dark; box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
@@ -16,11 +16,11 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.75 var(--serif)}
+body{margin:0;padding-top:4.1rem;background:var(--paper);color:var(--ink);font:18px/1.75 var(--serif)}
 a{color:var(--link);text-underline-offset:3px}
 a.stub{color:var(--stub)}
 :focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
-header.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem}
+header.top{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem}
 .brand{display:inline-flex;align-items:center;gap:.65rem;font-weight:600;color:var(--ink);text-decoration:none}
 .brand svg{width:30px;height:30px;color:var(--link);flex:none}
 .nav{display:flex;gap:1.2rem;align-items:center}
@@ -81,6 +81,11 @@ article p{font-size:1.1rem;line-height:1.8}
 footer.site{position:relative;z-index:1;max-width:38rem;margin:2rem auto 0;padding:1.5rem 1.25rem 2.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem;line-height:1.6}
 footer.site .duck{width:1.25em;height:1.25em;vertical-align:-.3em}
 body.home footer.site{display:none}
+/* idea links inside articles */
+a.idea{color:var(--idea);background:var(--ideabg);border-bottom:2px solid var(--idea);text-decoration:none;padding:0 .2em;border-radius:3px;font-weight:600;font-style:normal}
+a.idea:hover{background:var(--idea);color:var(--paper)}
+.soon-msg{font-size:1.5rem;color:var(--muted);font-style:italic;margin-top:1rem}
+.artrow .htrack a.soon,.alist li.soon a{color:var(--muted)}
 /* article typography */
 blockquote{margin:2.2rem 0;padding:.2rem 0 .2rem 1.4rem;border-left:2px solid var(--link);color:#c3cad4;font-style:italic;line-height:1.75}
 blockquote cite{display:block;margin-top:.7rem;font-style:normal;font-size:.9rem;color:var(--muted)}
@@ -99,6 +104,7 @@ body.reading article ul{font-size:1.05rem}
 .alist small{display:block;margin-top:.5rem;color:var(--muted);font-size:.85rem}
 /* reading mode: the whole screen is only the text */
 body.reading header.top{display:none}
+body.reading{padding-top:0}
 body.reading .wrap{max-width:46rem;padding:0 1.5rem}
 body.reading article h1{font-size:clamp(2.3rem,6vw,3.6rem);margin:5.5rem 0 2rem}
 body.reading .about h1{font-size:clamp(2.3rem,6vw,3.6rem);margin:5.5rem 0 2rem}
@@ -136,55 +142,18 @@ dialog li small{display:block;color:var(--muted)}
    id: lowercase letters, digits, hyphens (the address is #id)
    body: paragraphs separated by a blank line. Link with [[id]] or [[id|label]]. */
 const NOTES = [
- {id:"existence-exists",title:"Existence exists",tags:["philosophy"],body:`Something exists. Even to deny this, you must be there to do the denying, so the denial depends on what it denies.
-
-This is the starting point for the notes that follow. Nothing here is derived from anything else.
-
-Next: [[identity]].`},
- {id:"identity",title:"Identity",tags:["philosophy"],body:`Whatever exists is something specific. A thing has a nature, and it cannot be both itself and not itself at the same time and in the same respect.
-
-Rests on [[existence-exists]]. It is the basis for [[causality]].`},
- {id:"causality",title:"Causality",tags:["philosophy"],body:`If a thing has a specific nature, it acts according to that nature. Causality is identity applied to action.
-
-Rests on [[identity]]. It matters for [[human-action]], because purposeful action assumes that means produce ends.`},
- {id:"epistemology",title:"Epistemology",tags:["philosophy"],body:`Epistemology asks how we come to know things and what separates justified belief from guesswork. Any answer has to start from [[existence-exists]] and [[identity]].
-
-See also [[fallibilism]].`},
- {id:"fallibilism",title:"Fallibilism",tags:["philosophy"],body:`We can be wrong about things we are confident in. That does not make knowledge impossible; it means beliefs should stay open to correction.
-
-Builds on [[epistemology]].`},
- {id:"human-action",title:"Human action",tags:["economics"],body:`People act: they choose means to pursue ends they value. Economics starts from this fact about purposeful behaviour.
-
-Rests on [[causality]]. It leads to [[scarcity]] and [[subjective-value]].`},
- {id:"scarcity",title:"Scarcity",tags:["economics"],body:`Means are limited relative to the ends people want. If they were not, nothing would need to be chosen over anything else.
-
-Follows from [[human-action]]. It produces [[opportunity-cost]].`},
- {id:"opportunity-cost",title:"Opportunity cost",tags:["economics"],body:`The cost of a choice is the best alternative you gave up. Because of [[scarcity]], every action has one.`},
- {id:"subjective-value",title:"Subjective value",tags:["economics"],body:`Goods are valued by the people who use them, relative to their ends. Value is not a property sitting inside the good.
-
-Follows from [[human-action]]. It helps explain [[prices]].`},
- {id:"prices",title:"Prices",tags:["economics"],body:`A price is the ratio at which people actually exchange goods. Because each person’s [[subjective-value]] differs, trade can benefit both sides, and prices carry information about relative scarcity.
-
-Related: [[property-rights]], [[calculation-problem]].`},
- {id:"calculation-problem",title:"The calculation problem",tags:["economics","politics"],body:`The argument, associated with Mises and Hayek, that without market [[prices]] a planner lacks the information needed to allocate resources rationally. Critics dispute how strong it is; this note should link to the main objections once they are written.
-
-Bridges into [[the-state]].`},
- {id:"property-rights",title:"Property rights",tags:["politics","philosophy"],body:`A property right is a claim to control a scarce resource, recognised by others. The need for such rules comes from [[scarcity]]: when two people cannot both use a thing, someone has to decide who does.
-
-Supports [[prices]], since exchange requires that people can transfer what they own.`},
- {id:"the-state",title:"The state",tags:["politics"],body:`A common definition, from Max Weber, is an organisation that claims a monopoly on the legitimate use of force in a territory. Many political questions come down to what that claim justifies, if anything.
-
-Related: [[property-rights]], [[calculation-problem]]. Needs a note on legitimacy.`},
- {id:"your-article",title:"Your article title",article:true,tags:["philosophy"],body:`Write your introduction here. Long articles read best with short paragraphs.
-
-## First section heading
-
-Write your first section here. Link to other notes like this: [[identity]], [[scarcity]] or [[the-state]]. Every note you link to floats beside this article.
-
-## Second section heading
-
-Write your second section here.`},
- {id:"article-two",title:"The cost of Green: Man, Economy and the Environmental Creed",article:true,tags:["economics"],body:`Environmentalism is a philosophy and social movement that aims to preserve nature, and protect the environment from the harmful effects of human activities.
+ {id:"aggression",title:"Aggression",tags:["ideas"],body:`Soon to be written.`},
+ {id:"conflict",title:"Conflict",tags:["ideas"],body:`Soon to be written.`},
+ {id:"nap",title:"NAP",tags:["ideas"],body:`Soon to be written.`},
+ {id:"human-action",title:"Human action",tags:["ideas"],body:`Soon to be written.`},
+ {id:"capitalism",title:"Capitalism",tags:["ideas"],body:`Soon to be written.`},
+ {id:"private-property",title:"Private property",tags:["ideas"],body:`Soon to be written.`},
+ {id:"anarcho-capitalism",title:"Anarcho-capitalism",tags:["ideas"],body:`Soon to be written.`},
+ {id:"austrian-economics",title:"Austrian Economics",tags:["ideas"],body:`Soon to be written.`},
+ {id:"objectivism",title:"Objectivism",tags:["ideas"],body:`Soon to be written.`},
+ {id:"scarcity",title:"Scarcity",tags:["ideas"],body:`Soon to be written.`},
+ {id:"the-state",title:"The state",tags:["ideas"],body:`Soon to be written.`},
+ {id:"article-two",title:"The cost of green: Man, Economy and the Environmental Creed",article:true,tags:["economics"],body:`Environmentalism is a philosophy and social movement that aims to preserve nature, and protect the environment from the harmful effects of human activities.
 
 A good question to ask is “Should humans sacrifice for the preservation of nature?”
 
@@ -269,8 +238,9 @@ I hope that, through this article, I have managed to explain some of these princ
 - Hannah Ritchie, Pablo Rosado, and Max Roser (2022) - “Natural Disasters” Published online at OurWorldinData.org. Retrieved from: 'https://ourworldindata.org/natural-disasters' [Online Resource]
 - Max Roser (2023) - “Mortality in the past: every second child died” Published online at OurWorldinData.org. Retrieved from: 'https://archive.ourworldindata.org/20261201-160543/child-mortality-in-the-past.html' [Online Resource] (archived on December 1, 2026).
 - Max Roser (2021) - “What is economic growth? And why is it so important?” Published online at OurWorldinData.org. Retrieved from: 'https://archive.ourworldindata.org/20261123-231153/what-is-economic-growth.html' [Online Resource] (archived on November 23, 2026).`},
- {id:"article-three",title:"A third article title",article:true,tags:["politics"],body:`Write your article here. Link to other notes like [[the-state]].`},
- {id:"article-four",title:"A fourth article title",article:true,tags:["philosophy"],body:`Write your article here. Link to other notes like [[epistemology]].`}
+ {id:"abolishing-ip",title:"Abolishing IP",article:true,soon:true,tags:["articles"],body:`Soon to be published.`},
+ {id:"natural-monopolies",title:"The Myth of Natural Monopolies",article:true,soon:true,tags:["articles"],body:`Soon to be published.`},
+ {id:"is-ai-a-threat",title:"Is AI a Threat?",article:true,soon:true,tags:["articles"],body:`Soon to be published.`}
 ];
 const BTC="bc1qyx3h2mq3ymxup4dxsr9zs6zkg8zqqdrzygp7w3"; // your Bitcoin address
 const GOAL=`Write your goal here: what you want to achieve with this site.
@@ -288,24 +258,35 @@ NOTES.forEach(n=>{[...n.body.matchAll(LINK)].forEach(m=>{
   if(byId[m[1]]&&!back[m[1]].includes(n.id))back[m[1]].push(n.id);
 })});
 
+const ALIASES={"aggression":["aggression","aggress"],"conflict":["conflict","conflicts"],"nap":["NAP","non-aggression principle"],"human-action":["human action"],"capitalism":["capitalism"],"private-property":["private property"],"anarcho-capitalism":["anarcho-capitalism","anarcho capitalism"],"austrian-economics":["Austrian Economics"],"objectivism":["Objectivism","Objectivist"],"scarcity":["scarcity"],"the-state":["the state"]};
+const AUTO={};Object.entries(ALIASES).forEach(([id,a])=>a.forEach(w=>{AUTO[w.toLowerCase().replace(/-/g," ")]=id}));
+const AUTO_RE=new RegExp("\\b("+Object.keys(AUTO).sort((a,b)=>b.length-a.length).map(k=>k.replace(/ /g,"[ -]")).join("|")+")\\b","gi");
+NOTES.filter(n=>n.article&&!n.soon).forEach(n=>{
+  new Set([...n.body.matchAll(AUTO_RE)].map(m=>AUTO[m[0].toLowerCase().replace(/-/g," ")])).forEach(id=>{if(byId[id]){out[n.id].push(id);back[id].push(n.id)}});
+});
 const $=s=>document.querySelector(s),app=$("#app");
 const ARROW=`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>`;
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const plain=n=>n.body.replace(LINK,(a,id,l)=>l||(byId[id]?byId[id].title:id)).replace(/\n+/g," ");
 const snippet=n=>{const t=plain(n);return t.length>80?t.slice(0,77)+"…":t};
 const mins=n=>Math.max(1,Math.round(plain(n).split(/\s+/).length/220));
-function rich(s){
+function rich0(s){
   return esc(s).replace(LINK,(a,id,l)=>{
     const t=byId[id];
     return t?`<a href="#${id}">${esc(l||t.title)}</a>`:`<a class="stub" href="#${id}" title="Note not written yet">${esc(l||id)}</a>`;
   }).replace(/https?:\/\/[^\s<'")]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 }
-function paras(text){
+function rich(s,auto){
+  const h=rich0(s);
+  if(!auto)return h;
+  return h.split(/(<a [^>]*>.*?<\/a>)/).map((x,i)=>i%2?x:x.replace(AUTO_RE,m=>`<a class="idea" href="#${AUTO[m.toLowerCase().replace(/-/g," ")]}">${m}</a>`)).join("");
+}
+function paras(text,auto){
   return text.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>{
     if(/^## /.test(p))return `<h2>${esc(p.slice(3))}</h2>`;
-    if(/^> /.test(p)){const ls=p.split("\n").map(l=>l.replace(/^> ?/,"").trim());const c=/^— /.test(ls[ls.length-1])?ls.pop():"";return `<blockquote>${rich(ls.join(" "))}${c?`<cite>${rich(c)}</cite>`:""}</blockquote>`}
+    if(/^> /.test(p)){const ls=p.split("\n").map(l=>l.replace(/^> ?/,"").trim());const c=/^— /.test(ls[ls.length-1])?ls.pop():"";return `<blockquote>${rich(ls.join(" "),auto)}${c?`<cite>${rich(c)}</cite>`:""}</blockquote>`}
     if(/^- /.test(p))return "<ul>"+p.split("\n").map(l=>`<li>${rich(l.replace(/^- /,""))}</li>`).join("")+"</ul>";
-    return "<p>"+rich(p.replace(/\s*\n\s*/g," "))+"</p>";
+    return "<p>"+rich(p.replace(/\s*\n\s*/g," "),auto)+"</p>";
   }).join("");
 }
 
@@ -396,7 +377,7 @@ function field(inline){
 function home(){
   const arts=NOTES.filter(n=>n.article);
   const shuf=a=>[...a].sort(()=>Math.random()-.5);
-  const link=(n,hide)=>`<a href="#${n.id}"${hide?' tabindex="-1" aria-hidden="true"':''}>${esc(n.title)}</a>`;
+  const link=(n,hide)=>`<a href="#${n.id}"${n.soon?' class="soon"':''}${hide?' tabindex="-1" aria-hidden="true"':''}>${esc(n.title)}</a>`;
   const half=Array.from({length:4},()=>shuf(arts)).flat();
   app.innerHTML=`<h1 class="title">My online brain.</h1>
     <section class="artrow" aria-label="Articles"><div class="hlane"><div class="htrack" style="--d:90s;--dir:normal">${half.map(n=>link(n)).join("")}${half.map(n=>link(n,1)).join("")}</div></div></section>
@@ -478,7 +459,7 @@ function note(id){
   const n=byId[id];
   if(!n){app.innerHTML=`<div class="wrap"><article><h1>Not written yet</h1><p>“${esc(id)}” is linked from another note but doesn’t exist.</p></article><a class="back" href="#home" aria-label="Back to home">${ARROW}</a></div>`;document.title="Foundations";return}
   const list=ids=>ids.length?"<ul>"+ids.map(i=>byId[i]?`<li><a href="#${i}">${esc(byId[i].title)}</a></li>`:`<li><a class="stub" href="#${i}">${esc(i)}</a> (stub)</li>`).join("")+"</ul>":`<ul><li class="none">None yet</li></ul>`;
-  app.innerHTML=`<div class="wrap"><article><h1>${esc(n.title)}</h1>${n.article?`<div class="meta">${mins(n)} min read</div>`:""}${paras(n.body)}
+  app.innerHTML=`<div class="wrap"><article><h1>${esc(n.title)}</h1>${n.article&&!n.soon?`<div class="meta">${mins(n)} min read</div>`:""}${n.soon?`<p class="soon-msg">Soon to be published.</p>`:paras(n.body,n.article)}
     <div class="links"><section><h2>Links to</h2>${list(out[id])}</section><section><h2>Linked from</h2>${list(back[id])}</section></div></article>
     <a class="back" href="#home" aria-label="Back to home">${ARROW}</a></div>`;
   orbit(id);
@@ -486,7 +467,7 @@ function note(id){
 }
 function articlesPage(){
   const ex=n=>{const t=plain(n).replace(/## /g,"").trim();return t.length>160?t.slice(0,157).trim()+"…":t};
-  app.innerHTML=`<div class="wrap"><h1 class="ptitle">Articles</h1><ul class="alist">${NOTES.filter(n=>n.article).map(n=>`<li><a href="#${n.id}">${esc(n.title)}</a><p>${esc(ex(n))}</p><small>${mins(n)} min read</small></li>`).join("")}</ul></div>`;
+  app.innerHTML=`<div class="wrap"><h1 class="ptitle">Articles</h1><ul class="alist">${NOTES.filter(n=>n.article).map(n=>`<li${n.soon?' class="soon"':''}><a href="#${n.id}">${esc(n.title)}</a>${n.soon?'<small>Soon to be published</small>':`<p>${esc(ex(n))}</p><small>${mins(n)} min read</small>`}</li>`).join("")}</ul></div>`;
   document.title="Articles | Foundations";
 }
 function route(){
