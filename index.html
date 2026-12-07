@@ -71,7 +71,7 @@ article p{font-size:1.1rem;line-height:1.8}
 .artrow .htrack a:hover{color:var(--link)}
 .artrow:hover .htrack,.artrow:focus-within .htrack{animation-play-state:paused}
 .ideas{height:calc(100vh - 330px);min-height:380px;margin-top:1.5rem}
-.lower{padding-bottom:5rem}
+.lower{margin-top:7rem;padding-bottom:5rem}
 .lower h2{font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.2;font-weight:600;margin:3.5rem 0 1rem}
 .lower p{margin:0 0 1.25rem;color:#c3cad4;font-size:1.1rem;line-height:1.8}
 .btc{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem}
@@ -153,6 +153,8 @@ const NOTES = [
  {id:"objectivism",title:"Objectivism",tags:["ideas"],body:`Soon to be written.`},
  {id:"scarcity",title:"Scarcity",tags:["ideas"],body:`Soon to be written.`},
  {id:"the-state",title:"The state",tags:["ideas"],body:`Soon to be written.`},
+ {id:"anarchism",title:"Anarchism",tags:["ideas"],body:`Soon to be written.`},
+ {id:"legal-positivism",title:"Legal positivism",tags:["ideas"],body:`Soon to be written.`},
  {id:"article-two",title:"The cost of green: Man, Economy and the Environmental Creed",article:true,tags:["economics"],body:`Environmentalism is a philosophy and social movement that aims to preserve nature, and protect the environment from the harmful effects of human activities.
 
 A good question to ask is “Should humans sacrifice for the preservation of nature?”
@@ -243,9 +245,11 @@ I hope that, through this article, I have managed to explain some of these princ
  {id:"is-ai-a-threat",title:"Is AI a Threat?",article:true,soon:true,tags:["articles"],body:`Soon to be published.`}
 ];
 const BTC="bc1qyx3h2mq3ymxup4dxsr9zs6zkg8zqqdrzygp7w3"; // your Bitcoin address
-const GOAL=`Write your goal here: what you want to achieve with this site.
+const GOAL=`I’m an anarcho-capitalist who grounds my philosophy in Objectivism. I write about philosophy and connect it with Austrian economics. Bringing these two schools of thought together gives us a clearer understanding of what an objective law looks like.
 
-A second paragraph if you need one.`;
+F.A. Hayek made a point that guides me in his 1949 essay “The Intellectuals and Socialism”: political change is often decided long before politics, in clashes of ideas among small circles of thinkers, and those ideas reach the public through writers, teachers, journalists and other intellectuals.
+
+That is why I write: to explain these ideas clearly, publish them as articles, and spread this philosophy to as many people as I can.`;
 
 /* --------------------------------------------------------------- */
 
@@ -258,7 +262,7 @@ NOTES.forEach(n=>{[...n.body.matchAll(LINK)].forEach(m=>{
   if(byId[m[1]]&&!back[m[1]].includes(n.id))back[m[1]].push(n.id);
 })});
 
-const ALIASES={"aggression":["aggression","aggress"],"conflict":["conflict","conflicts"],"nap":["NAP","non-aggression principle"],"human-action":["human action"],"capitalism":["capitalism"],"private-property":["private property"],"anarcho-capitalism":["anarcho-capitalism","anarcho capitalism"],"austrian-economics":["Austrian Economics"],"objectivism":["Objectivism","Objectivist"],"scarcity":["scarcity"],"the-state":["the state"]};
+const ALIASES={"aggression":["aggression","aggress"],"conflict":["conflict","conflicts"],"nap":["NAP","non-aggression principle"],"human-action":["human action"],"capitalism":["capitalism"],"private-property":["private property"],"anarcho-capitalism":["anarcho-capitalism","anarcho capitalism"],"austrian-economics":["Austrian Economics"],"objectivism":["Objectivism","Objectivist"],"scarcity":["scarcity"],"the-state":["the state"],"anarchism":["anarchism"],"legal-positivism":["legal positivism"]};
 const AUTO={};Object.entries(ALIASES).forEach(([id,a])=>a.forEach(w=>{AUTO[w.toLowerCase().replace(/-/g," ")]=id}));
 const AUTO_RE=new RegExp("\\b("+Object.keys(AUTO).sort((a,b)=>b.length-a.length).map(k=>k.replace(/ /g,"[ -]")).join("|")+")\\b","gi");
 NOTES.filter(n=>n.article&&!n.soon).forEach(n=>{
@@ -383,7 +387,7 @@ function home(){
     <section class="artrow" aria-label="Articles"><div class="hlane"><div class="htrack" style="--d:90s;--dir:normal">${half.map(n=>link(n)).join("")}${half.map(n=>link(n,1)).join("")}</div></div></section>
     <div class="ideas"><canvas id="brain" aria-hidden="true"></canvas></div>
     <nav class="sr" aria-label="All notes">${NOTES.map(n=>`<a href="#${n.id}">${esc(n.title)}</a>`).join("")}</nav>`;
-  app.insertAdjacentHTML("beforeend",`<div class="wrap lower"><section><h2>My goal.</h2>${paras(GOAL)}</section><section><h2>You can support me.</h2><p>If you like what I write, you can send me Bitcoin.</p><div class="btc"><code id="btc">${esc(BTC)}</code><button type="button" id="copy">Copy</button></div></section></div>`);
+  app.insertAdjacentHTML("beforeend",`<div class="wrap lower"><section><h2>My goal.</h2>${paras(GOAL)}</section><section><h2>You can support me.</h2><p>If you like what I write, you can send me Bitcoin.</p><div class="btc"><code id="btc">${esc(BTC)}</code><button type="button" id="copy">Copy</button></div></section><section><h2>Contact me.</h2><p>For questions, requests, information or anything else, send me an email at <a href="mailto:askin.yalcin@hotmail.be">askin.yalcin@hotmail.be</a>.</p></section></div>`);
   $("#copy").onclick=async()=>{
     const b=$("#copy");let ok=false;
     try{await navigator.clipboard.writeText(BTC);ok=true}catch(e){}
