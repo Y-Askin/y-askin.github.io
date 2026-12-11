@@ -161,7 +161,7 @@ const NOTES = [
  {id:"the-state",title:"The state",tags:["ideas"],body:`Soon to be written.`},
  {id:"anarchism",title:"Anarchism",tags:["ideas"],body:`Soon to be written.`},
  {id:"legal-positivism",title:"Legal positivism",tags:["ideas"],body:`Soon to be written.`},
- {id:"article-two",title:"The cost of Green: Man, Economy and the Environmental Creed",article:true,tags:["economics"],body:`Environmentalism is a philosophy and social movement that aims to preserve nature, and protect the environment from the harmful effects of human activities.
+ {id:"article-two",title:"The cost of green: Man, Economy and the Environmental Creed",article:true,tags:["economics"],body:`Environmentalism is a philosophy and social movement that aims to preserve nature, and protect the environment from the harmful effects of human activities.
 
 A good question to ask is “Should humans sacrifice for the preservation of nature?”
 
@@ -338,7 +338,7 @@ function field(inline){
   function layout(){
     const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
     fs=W<600?15:18;
-    const ar=W<700?1:1.5,top=inline?20:80,avail=H-top-30;
+    const ar=W<700?.75:1.5,top=inline?20:80,avail=H-top-30;
     const bw=Math.min(W-30,avail*ar),bh=bw/ar;
     cx=W/2;cy=top+avail/2;rx=bw/2;ry=bh/2;
     dots.length=0;
@@ -367,18 +367,20 @@ function field(inline){
     for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
       const a=nodes[i],b=nodes[j],ox=(a.w+b.w)/2+22-Math.abs(a.x-b.x),oy=fs*2.1-Math.abs(a.y-b.y);
       if(ox>0&&oy>0){
-        if(oy<=ox){const k=a.y<=b.y?-1:1,f=oy*.0012*dt;a.vy+=k*f;b.vy-=k*f}
-        else{const k=a.x<=b.x?-1:1,f=ox*.0012*dt;a.vx+=k*f;b.vx-=k*f}
+        if(oy<=ox){const k=a.y<=b.y?-1:1,f=oy*.0025*dt,m=oy*.06*dt;a.vy+=k*f;b.vy-=k*f;a.y+=k*m;b.y-=k*m}
+        else{const k=a.x<=b.x?-1:1,f=ox*.0025*dt,m=ox*.06*dt;a.vx+=k*f;b.vx-=k*f;a.x+=k*m;b.x-=k*m}
       }
     }
     nodes.forEach(o=>{
       if(!inWord(o)){o.vx+=(cx-o.x)*.00015*dt;o.vy+=(cy-o.y)*.00015*dt}
-      const s=Math.hypot(o.vx,o.vy)||.001,k=(o.base-s)*.02*dt/s;
+      let s=Math.hypot(o.vx,o.vy)||.001;
+      const cap=o.base*2.5;if(s>cap){o.vx*=cap/s;o.vy*=cap/s;s=cap}
+      const k=(o.base-s)*.06*dt/s;
       o.vx+=o.vx*k;o.vy+=o.vy*k;
     });
   }
   function step(ts){
-    ts=ts||performance.now();const dt=Math.min(3,(ts-(last||ts-16.67))/16.67);last=ts;
+    ts=ts||performance.now();const dt=Math.min(2,(ts-(last||ts-16.67))/16.67);last=ts;
     if(!settled)settle();
     widths();
     if(!still){
