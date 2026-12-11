@@ -321,7 +321,7 @@ function field(inline){
   let W,H,fs,raf,hover=null,last=0,cx=0,cy=0,rx=1,ry=1,settled=false;
   document.fonts&&document.fonts.load("italic 16px Literata").then(()=>{nodes.forEach(o=>o.sp=null);settled=false}).catch(()=>{});
   const FN=inline?NOTES.filter(n=>!n.article):NOTES;
-  const nodes=FN.map(n=>({n,x:0,y:0,w:120,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}));
+  const nodes=FN.map(n=>{const a=Math.random()*6.283,b=.12+Math.random()*.16;return{n,x:0,y:0,w:120,base:b,vx:Math.cos(a)*b,vy:Math.sin(a)*b}});
   const nb=id=>new Set([id,...out[id].filter(i=>byId[i]),...back[id]]);
   const dots=[];
   const edges=[];NOTES.forEach(n=>out[n.id].forEach(t=>{if(byId[t]&&FN.includes(n)&&FN.includes(byId[t]))edges.push([n.id,t])}));
@@ -358,14 +358,29 @@ function field(inline){
     while(!inWord(o)&&n++<40){o.x+=(cx-o.x)*.06;o.y+=(cy-o.y)*.06;o.vx=Math.abs(o.vx)*(cx>=o.x?1:-1);o.vy=Math.abs(o.vy)*(cy>=o.y?1:-1)}
   }
   function settle(){widths();for(let i=0;i<150;i++){collide();nodes.forEach(keepIn)}settled=true}
+  /* soft physics: thoughts gently push each other away and are nudged back toward the middle, so nothing snaps or jumps */
+  function forces(dt){
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i],b=nodes[j],ox=(a.w+b.w)/2+22-Math.abs(a.x-b.x),oy=fs*2.1-Math.abs(a.y-b.y);
+      if(ox>0&&oy>0){
+        if(oy<=ox){const k=a.y<=b.y?-1:1,f=oy*.0012*dt;a.vy+=k*f;b.vy-=k*f}
+        else{const k=a.x<=b.x?-1:1,f=ox*.0012*dt;a.vx+=k*f;b.vx-=k*f}
+      }
+    }
+    nodes.forEach(o=>{
+      if(!inWord(o)){o.vx+=(cx-o.x)*.00015*dt;o.vy+=(cy-o.y)*.00015*dt}
+      const s=Math.hypot(o.vx,o.vy)||.001,k=(o.base-s)*.02*dt/s;
+      o.vx+=o.vx*k;o.vy+=o.vy*k;
+    });
+  }
   function step(ts){
     ts=ts||performance.now();const dt=Math.min(3,(ts-(last||ts-16.67))/16.67);last=ts;
     if(!settled)settle();
     widths();
     if(!still){
       dots.forEach(d=>{const x=d.x+d.vx*dt,y=d.y+d.vy*dt;if(inShape(x,y)){d.x=x;d.y=y}else{d.vx=-d.vx;d.vy=-d.vy}});
+      forces(dt);
       nodes.forEach(o=>{o.x+=o.vx*dt;o.y+=o.vy*dt});
-      collide();collide();nodes.forEach(keepIn);
     }
     ctx.clearRect(0,0,W,H);
     const hn=hover?nb(hover.n.id):null;
