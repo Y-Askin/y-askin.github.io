@@ -70,7 +70,9 @@ article p{font-size:1.1rem;line-height:1.8}
 .artrow .htrack a{font:600 1.5rem var(--serif);color:var(--ink);margin-right:3.2rem}
 .artrow .htrack a:hover{color:var(--link)}
 .artrow:hover .htrack,.artrow:focus-within .htrack{animation-play-state:paused}
-.ideas{height:calc(100vh - 330px);min-height:380px;margin-top:1.5rem}
+.ideahint{text-align:center;color:var(--muted);font-style:italic;font-size:1.05rem;margin:3rem 1.25rem 0}
+.ideas{height:max(560px,calc(100vh - 260px));margin-top:1rem}
+@media (max-width:700px){.ideas{height:680px}}
 .lower{margin-top:7rem;padding-bottom:5rem}
 .lower h2{font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.2;font-weight:600;margin:3.5rem 0 1rem}
 .lower p{margin:0 0 1.25rem;color:#c3cad4;font-size:1.1rem;line-height:1.8}
@@ -155,7 +157,7 @@ const NOTES = [
  {id:"the-state",title:"The state",tags:["ideas"],body:`Soon to be written.`},
  {id:"anarchism",title:"Anarchism",tags:["ideas"],body:`Soon to be written.`},
  {id:"legal-positivism",title:"Legal positivism",tags:["ideas"],body:`Soon to be written.`},
- {id:"article-two",title:"The cost of Green: Man, Economy and the Environmental Creed",article:true,tags:["economics"],body:`Environmentalism is a philosophy and social movement that aims to preserve nature, and protect the environment from the harmful effects of human activities.
+ {id:"article-two",title:"The cost of green: Man, Economy and the Environmental Creed",article:true,tags:["economics"],body:`Environmentalism is a philosophy and social movement that aims to preserve nature, and protect the environment from the harmful effects of human activities.
 
 A good question to ask is “Should humans sacrifice for the preservation of nature?”
 
@@ -316,50 +318,74 @@ function field(inline){
   const css=getComputedStyle(document.documentElement);
   const INK=css.getPropertyValue("--ink").trim(),ACC=css.getPropertyValue("--link").trim();
   const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  let W,H,fs,raf,hover=null,last=0;
-  document.fonts&&document.fonts.load("italic 16px Literata").then(()=>nodes.forEach(o=>o.sp=null)).catch(()=>{});
+  let W,H,fs,raf,hover=null,last=0,cx=0,cy=0,rx=1,ry=1,settled=false;
+  document.fonts&&document.fonts.load("italic 16px Literata").then(()=>{nodes.forEach(o=>o.sp=null);settled=false}).catch(()=>{});
   const FN=inline?NOTES.filter(n=>!n.article):NOTES;
-  const nodes=FN.map(n=>({n,x:0,y:0,w:100,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}));
+  const nodes=FN.map(n=>({n,x:0,y:0,w:120,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}));
   const nb=id=>new Set([id,...out[id].filter(i=>byId[i]),...back[id]]);
-  const dots=Array.from({length:45},()=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.15,vy:(Math.random()-.5)*.15,r:.6+Math.random()*1.2}));
+  const dots=[];
   const edges=[];NOTES.forEach(n=>out[n.id].forEach(t=>{if(byId[t]&&FN.includes(n)&&FN.includes(byId[t]))edges.push([n.id,t])}));
   const nodeOf=Object.fromEntries(nodes.map(o=>[o.n.id,o]));
-  function size(){
+  /* a loose brain shape: two hemispheres and a small cerebellum. Never drawn, it only guides where thoughts drift. */
+  const E=(u,v,a,b,c,d)=>((u-a)/c)**2+((v-b)/d)**2<1;
+  const inShape=(x,y)=>{const u=(x-cx)/rx,v=(y-cy)/ry;return E(u,v,.46,-.05,.56,.9)||E(u,v,-.46,-.05,.56,.9)||E(u,v,.4,.82,.3,.24)};
+  const inWord=o=>{const h=o.w*.4;return inShape(o.x,o.y)&&inShape(o.x-h,o.y)&&inShape(o.x+h,o.y)};
+  const rand=()=>{for(let t=0;t<500;t++){const x=cx+(Math.random()*2-1)*rx,y=cy+(Math.random()*2-1)*ry;if(inShape(x,y))return[x,y]}return[cx,cy]};
+  function layout(){
     const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
     fs=W<600?15:18;
+    const ar=W<700?1:1.5,top=inline?20:80,avail=H-top-30;
+    const bw=Math.min(W-30,avail*ar),bh=bw/ar;
+    cx=W/2;cy=top+avail/2;rx=bw/2;ry=bh/2;
+    dots.length=0;
+    for(let i=0;i<70;i++){const p=rand();dots.push({x:p[0],y:p[1],vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.12,r:.6+Math.random()*1.2})}
+    nodes.forEach(o=>{const p=rand();o.x=p[0];o.y=p[1]});
+    settled=false;
   }
-  size();
-  nodes.forEach(o=>{o.x=60+Math.random()*(W-120);o.y=(inline?30:90)+Math.random()*(H-(inline?60:160))});
+  layout();
+  function widths(){nodes.forEach(o=>{if(!o.sp||o.sf!==fs){const f=`italic ${fs}px Literata,Georgia,serif`;o.sp=sprite(o.n.title,f,INK);o.hs=sprite(o.n.title,f,ACC,1);o.sf=fs}o.w=o.sp.tw})}
+  function collide(){
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i],b=nodes[j],ox=(a.w+b.w)/2+18-Math.abs(a.x-b.x),oy=fs*1.9-Math.abs(a.y-b.y);
+      if(ox>0&&oy>0){
+        if(oy<=ox){const k=a.y<=b.y?-1:1,m=oy*.3;a.y+=k*m;b.y-=k*m}
+        else{const k=a.x<=b.x?-1:1,m=ox*.3;a.x+=k*m;b.x-=k*m}
+      }
+    }
+  }
+  function keepIn(o){
+    let n=0;
+    while(!inWord(o)&&n++<40){o.x+=(cx-o.x)*.06;o.y+=(cy-o.y)*.06;o.vx=Math.abs(o.vx)*(cx>=o.x?1:-1);o.vy=Math.abs(o.vy)*(cy>=o.y?1:-1)}
+  }
+  function settle(){widths();for(let i=0;i<150;i++){collide();nodes.forEach(keepIn)}settled=true}
   function step(ts){
     ts=ts||performance.now();const dt=Math.min(3,(ts-(last||ts-16.67))/16.67);last=ts;
+    if(!settled)settle();
+    widths();
+    if(!still){
+      dots.forEach(d=>{const x=d.x+d.vx*dt,y=d.y+d.vy*dt;if(inShape(x,y)){d.x=x;d.y=y}else{d.vx=-d.vx;d.vy=-d.vy}});
+      nodes.forEach(o=>{o.x+=o.vx*dt;o.y+=o.vy*dt});
+      collide();collide();nodes.forEach(keepIn);
+    }
     ctx.clearRect(0,0,W,H);
-    ctx.font=`italic ${fs}px Literata,Georgia,serif`;ctx.textAlign="center";ctx.textBaseline="middle";
     const hn=hover?nb(hover.n.id):null;
     // dust
     ctx.fillStyle=INK;ctx.globalAlpha=.16;
-    dots.forEach(d=>{if(!still){d.x=(d.x+d.vx*dt/W+1)%1;d.y=(d.y+d.vy*dt/H+1)%1}ctx.beginPath();ctx.arc(d.x*W,d.y*H,d.r,0,6.3);ctx.fill()});
+    dots.forEach(d=>{ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,6.3);ctx.fill()});
+    // faint web between nearby thoughts
+    ctx.strokeStyle=INK;ctx.lineWidth=1;const R=rx*.6;
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i],b=nodes[j],dd=Math.hypot(a.x-b.x,a.y-b.y);
+      if(dd<R){ctx.globalAlpha=.08*(1-dd/R);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+    }
     // links
-    ctx.strokeStyle=ACC;ctx.lineWidth=1;
+    ctx.strokeStyle=ACC;
     edges.forEach(([a,b])=>{
       const A=nodeOf[a],B=nodeOf[b];
       ctx.globalAlpha=hover?((hover.n.id===a||hover.n.id===b)?.6:.03):.12;
       ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();
     });
     // thoughts
-    nodes.forEach(o=>{
-      if(!o.sp||o.sf!==fs){const f=`italic ${fs}px Literata,Georgia,serif`;o.sp=sprite(o.n.title,f,INK);o.hs=sprite(o.n.title,f,ACC,1);o.sf=fs}
-      o.w=o.sp.tw;
-      if(!still){
-        o.x+=o.vx*dt;o.y+=o.vy*dt;
-        const mx=o.w/2+16;
-        if(o.x<mx){o.x=mx;o.vx=Math.abs(o.vx)}if(o.x>W-mx){o.x=W-mx;o.vx=-Math.abs(o.vx)}
-        {const t=inline?30:80;if(o.y<t){o.y=t;o.vy=Math.abs(o.vy)}if(o.y>H-30){o.y=H-30;o.vy=-Math.abs(o.vy)}}
-      }
-    });
-    if(!still)for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
-      const a=nodes[i],b=nodes[j],ox=(a.w+b.w)/2+24-Math.abs(a.x-b.x),oy=fs*2-Math.abs(a.y-b.y);
-      if(ox>0&&oy>0){const s=.012*dt;if(ox<oy*4){const k=a.x<b.x?-1:1;a.x+=k*s*ox;b.x-=k*s*ox}else{const k=a.y<b.y?-1:1;a.y+=k*s*oy;b.y-=k*s*oy}}
-    }
     nodes.forEach(o=>{
       const on=!hn||hn.has(o.n.id),me=hover===o,s=me?o.hs:o.sp;
       ctx.globalAlpha=on?(me?1:.8):.2;
@@ -374,9 +400,9 @@ function field(inline){
   const click=e=>{const o=at(e);if(o)location.hash=o.n.id};
   const leave=()=>{hover=null};
   cv.addEventListener("pointermove",move);cv.addEventListener("click",click);cv.addEventListener("pointerleave",leave);
-  addEventListener("resize",size);
+  addEventListener("resize",layout);
   step();
-  stopField=()=>{cancelAnimationFrame(raf);removeEventListener("resize",size)};
+  stopField=()=>{cancelAnimationFrame(raf);removeEventListener("resize",layout)};
 }
 
 /* ---------- home: articles scroll up and down, notes drift sideways ---------- */
@@ -387,6 +413,7 @@ function home(){
   const half=Array.from({length:4},()=>shuf(arts)).flat();
   app.innerHTML=`<h1 class="title">My online brain.</h1>
     <section class="artrow" aria-label="Articles"><div class="hlane"><div class="htrack" style="--d:90s;--dir:normal">${half.map(n=>link(n)).join("")}${half.map(n=>link(n,1)).join("")}</div></div></section>
+    <p class="ideahint">Random ideas. Click on one.</p>
     <div class="ideas"><canvas id="brain" aria-hidden="true"></canvas></div>
     <nav class="sr" aria-label="All notes">${NOTES.map(n=>`<a href="#${n.id}">${esc(n.title)}</a>`).join("")}</nav>`;
   app.insertAdjacentHTML("beforeend",`<div class="wrap lower"><section><h2>My goal.</h2>${paras(GOAL)}</section><section><h2>You can support me.</h2><p>If you like what I write, you can send me Bitcoin.</p><div class="btc"><code id="btc">${esc(BTC)}</code><button type="button" id="copy">Copy</button></div></section><section><h2>Contact me.</h2><p>For questions, requests, information or anything else, send me an email at <a href="mailto:askin.yalcin@hotmail.be">askin.yalcin@hotmail.be</a>.</p></section></div>`);
