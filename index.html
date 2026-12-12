@@ -304,7 +304,7 @@ function paras(text,auto){
 
 /* ---------- the field: notes drifting, linked notes joined by faint lines ---------- */
 function sprite(text,font,color,glow){
-  const d=Math.max(2,devicePixelRatio||1),m=document.createElement("canvas").getContext("2d");
+  const d=2,m=document.createElement("canvas").getContext("2d");
   m.font=font;const tw=Math.ceil(m.measureText(text).width),pad=16,h=Math.ceil(parseFloat(font.match(/(\d+)px/)[1])*1.6)+pad*2,w=tw+pad*2;
   const c=document.createElement("canvas");c.width=w*d;c.height=h*d;
   const x=c.getContext("2d");x.scale(d,d);x.font=font;x.textAlign="center";x.textBaseline="middle";x.fillStyle=color;
@@ -335,15 +335,21 @@ function field(inline){
   const inShape=(x,y)=>{const u=(x-cx)/rx,v=(y-cy)/ry;return E(u,v,.46,-.05,.56,.9)||E(u,v,-.46,-.05,.56,.9)||E(u,v,.4,.82,.3,.24)};
   const inWord=o=>{const h=o.w*.4;return inShape(o.x,o.y)&&inShape(o.x-h,o.y)&&inShape(o.x+h,o.y)};
   const rand=()=>{for(let t=0;t<500;t++){const x=cx+(Math.random()*2-1)*rx,y=cy+(Math.random()*2-1)*ry;if(inShape(x,y))return[x,y]}return[cx,cy]};
-  function layout(){
-    const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  function layout(keep){
+    const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
     fs=W<600?15:18;
     const ar=W<700?.75:1.5,top=inline?20:80,avail=H-top-30;
     const bw=Math.min(W-30,avail*ar),bh=bw/ar;
+    const ocx=cx,ocy=cy,orx=rx,ory=ry;
     cx=W/2;cy=top+avail/2;rx=bw/2;ry=bh/2;
-    dots.length=0;
-    for(let i=0;i<70;i++){const p=rand();dots.push({x:p[0],y:p[1],vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.12,r:.6+Math.random()*1.2})}
-    nodes.forEach(o=>{const p=rand();o.x=p[0];o.y=p[1]});
+    if(keep&&orx>1){
+      const mv=o=>{o.x=cx+(o.x-ocx)/orx*rx;o.y=cy+(o.y-ocy)/ory*ry};
+      nodes.forEach(mv);dots.forEach(mv);
+    }else{
+      dots.length=0;
+      for(let i=0;i<70;i++){const p=rand();dots.push({x:p[0],y:p[1],vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.12,r:.6+Math.random()*1.2})}
+      nodes.forEach(o=>{const p=rand();o.x=p[0];o.y=p[1]});
+    }
     settled=false;
   }
   layout();
@@ -389,16 +395,21 @@ function field(inline){
       nodes.forEach(o=>{o.x+=o.vx*dt;o.y+=o.vy*dt});
     }
     ctx.clearRect(0,0,W,H);
+    if(pt){const keep=hover&&Math.abs(pt.x-hover.x)<hover.w/2+22&&Math.abs(pt.y-hover.y)<fs*1.4;hover=keep?hover:(nodes.find(o=>Math.abs(pt.x-o.x)<o.w/2+10&&Math.abs(pt.y-o.y)<fs)||null)}else hover=null;
+    cv.style.cursor=hover?"pointer":"default";
     const hn=hover?nb(hover.n.id):null;
+    const hasN=hn&&[...hn].some(id=>id!==hover.n.id&&nodeOf[id]);
     // dust
     ctx.fillStyle=INK;ctx.globalAlpha=.16;
-    dots.forEach(d=>{ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,6.3);ctx.fill()});
+    ctx.beginPath();dots.forEach(d=>{ctx.moveTo(d.x+d.r,d.y);ctx.arc(d.x,d.y,d.r,0,6.3)});ctx.fill();
     // faint web between nearby thoughts
     ctx.strokeStyle=INK;ctx.lineWidth=1;const R=rx*.6;
+    ctx.globalAlpha=.05;ctx.beginPath();
     for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
-      const a=nodes[i],b=nodes[j],dd=Math.hypot(a.x-b.x,a.y-b.y);
-      if(dd<R){ctx.globalAlpha=.08*(1-dd/R);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+      const a=nodes[i],b=nodes[j];
+      if(Math.hypot(a.x-b.x,a.y-b.y)<R){ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}
     }
+    ctx.stroke();
     // links
     ctx.strokeStyle=ACC;
     edges.forEach(([a,b])=>{
@@ -408,22 +419,26 @@ function field(inline){
     });
     // thoughts
     nodes.forEach(o=>{
-      const on=!hn||hn.has(o.n.id),me=hover===o,s=me?o.hs:o.sp;
-      ctx.globalAlpha=on?(me?1:.8):.2;
-      ctx.drawImage(s.c,o.x-s.w/2,o.y-s.h/2,s.w,s.h);
+      const me=hover===o,on=!hn||hn.has(o.n.id);
+      const tA=me?1:(on||!hasN?.8:.25),a0=o.a===undefined?.8:o.a;
+      o.a=a0+(tA-a0)*Math.min(1,.12*dt);
+      o.h=(o.h||0)+((me?1:0)-(o.h||0))*Math.min(1,.18*dt);
+      ctx.globalAlpha=o.a*(1-o.h);ctx.drawImage(o.sp.c,o.x-o.sp.w/2,o.y-o.sp.h/2,o.sp.w,o.sp.h);
+      if(o.h>.02){ctx.globalAlpha=o.a*o.h;ctx.drawImage(o.hs.c,o.x-o.hs.w/2,o.y-o.hs.h/2,o.hs.w,o.hs.h)}
     });
     ctx.globalAlpha=1;
     raf=requestAnimationFrame(step);
   }
   const at=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
     return nodes.find(o=>Math.abs(x-o.x)<o.w/2+10&&Math.abs(y-o.y)<fs);};
-  const move=e=>{hover=at(e)||null;cv.style.cursor=hover?"pointer":"default"};
+  let pt=null;const move=e=>{const r=cv.getBoundingClientRect();pt={x:e.clientX-r.left,y:e.clientY-r.top}};
   const click=e=>{const o=at(e);if(o)location.hash=o.n.id};
-  const leave=()=>{hover=null};
+  const leave=()=>{pt=null};
   cv.addEventListener("pointermove",move);cv.addEventListener("click",click);cv.addEventListener("pointerleave",leave);
-  addEventListener("resize",layout);
+  const onResize=()=>{if(cv.clientWidth!==W||cv.clientHeight!==H)layout(true)};
+  addEventListener("resize",onResize);
   step();
-  stopField=()=>{cancelAnimationFrame(raf);removeEventListener("resize",layout)};
+  stopField=()=>{cancelAnimationFrame(raf);removeEventListener("resize",onResize)};
 }
 
 /* ---------- home: articles scroll up and down, notes drift sideways ---------- */
